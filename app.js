@@ -1,11 +1,11 @@
 
 /* =========================================
-   PREMIUM STORE - FRONTEND APPLICATION
+   Genises Collection - FRONTEND APPLICATION
 ========================================= */
 
 /* CONFIGURATION */
 
-const API_URL = "https://script.google.com/macros/s/AKfycbx9y4uL-91R1-BdI7lgY_Kr7uMVxL6O_kQNmFpe_FX3vpGtYGTCOF2lmuyqAl7jmf-Kag/exec";
+const API_URL = "https://script.google.com/macros/s/AKfycbzbpWNVwky4OWtF_ZYbuCzwzrKShLno5DOnMB5pjjKt-lwpKpciOzhiG0B3I7TLyIN2dA/exec";
 const MERCHANT_WHATSAPP = "918920199743";
 
 let products = [];
