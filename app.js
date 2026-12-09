@@ -624,10 +624,7 @@ $("checkoutForm").addEventListener("submit", event => {
 
 window.addEventListener("message", event => {
 
-  // Only accept response from our Apps Script iframe
-  if (event.source !== $("orderFrame").contentWindow) {
-    return;
-  }
+  console.log("ORDER RESPONSE RECEIVED:", event.data);
 
   if (!event.data ||
       event.data.type !== "STORE_ORDER_RESULT") {
