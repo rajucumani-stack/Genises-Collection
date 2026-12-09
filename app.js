@@ -624,47 +624,25 @@ $("checkoutForm").addEventListener("submit", event => {
 
 window.addEventListener("message", event => {
 
-  // Only accept response from the order iframe
-
-  if (
-    event.source !==
-    $("orderFrame").contentWindow
-  ) {
+  // Only accept response from our Apps Script iframe
+  if (event.source !== $("orderFrame").contentWindow) {
     return;
   }
 
-
-  if (
-    !event.data ||
-    event.data.type !== "STORE_ORDER_RESULT"
-  ) {
+  if (!event.data ||
+      event.data.type !== "STORE_ORDER_RESULT") {
     return;
   }
-
 
   const result = event.data.data;
 
-
-  if (
-    !result ||
-    typeof result.success !== "boolean"
-  ) {
-
-    console.error(
-      "Invalid order response:",
-      result
-    );
-
+  if (!result || typeof result.success !== "boolean") {
+    console.error("Invalid order response:", result);
     return;
-
   }
 
-
   $("placeOrder").disabled = false;
-
-  $("placeOrder").textContent =
-    "Place Order";
-
+  $("placeOrder").textContent = "Place Order";
 
   if (!result.success) {
 
@@ -672,14 +650,11 @@ window.addEventListener("message", event => {
       result.error || "Order submission failed.";
 
     return;
-
   }
-
 
   showOrderSuccess(result);
 
 });
-
 
 /* =========================================
    SUCCESS + WHATSAPP CLICK-TO-CHAT
